@@ -72,6 +72,11 @@ section{padding:clamp(56px,8vw,104px) 0 0}
 .tile i{display:grid;font-style:normal;font-size:22px}
 .gi{width:.95em;height:.95em;flex:none;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square}
 .gi.f{fill:currentColor;stroke:none}
+/* the release card hits on the kick while the preview plays */
+.drop .cov img{transition:transform .5s var(--ease)}
+.drop.hit .cov img{transform:scale(1.035);transition-duration:.04s}
+.count div{transition:box-shadow .45s var(--ease),background .45s var(--ease)}
+.drop.hit .count div{box-shadow:inset 0 0 0 2px var(--red);background:rgba(220,31,44,.14);transition-duration:.04s}
 .btn .gi,.pill .gi{margin-left:.35em}.play .gi{margin:0 .4em 0 0}
 .socials{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
 .socials a{display:grid;place-items:center;width:50px;height:50px;text-decoration:none;background:rgba(16,6,8,.45);box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,color .2s}
@@ -413,7 +418,18 @@ load('next-release').then(n=>{
   tick();setInterval(tick,1000);
   const btn=document.getElementById('nr-play'),au=document.getElementById('nr-audio'),lab=document.getElementById('nr-play-t');
   if(n.preview){au.src=url(n.preview);btn.disabled=false;lab.textContent=T('Play preview','Hörprobe abspielen');
-    btn.addEventListener('click',()=>{if(au.paused){au.play().catch(()=>{})}else au.pause()});
+    btn.addEventListener('click',()=>{if(au.paused){listen();au.play().catch(()=>{})}else au.pause()});
+    /* the page plays along: low end drives the dot ground, kicks hit the release card */
+    let ac=null,an=null,buf=null,raf=0,avg=0,lastHit=0;const card=document.querySelector('.drop'),beat=window.__beat=window.__beat||{level:0};
+    const listen=()=>{if(ac||reduced)return;try{ac=new (window.AudioContext||window.webkitAudioContext)();const src=ac.createMediaElementSource(au);an=ac.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.35;an.minDecibels=-70;an.maxDecibels=-6;src.connect(an);an.connect(ac.destination);buf=new Uint8Array(an.frequencyBinCount)}catch(e){ac=null}};
+    const pump=t=>{if(!an)return;an.getByteFrequencyData(buf);const hz=ac.sampleRate/an.fftSize;let e=0,n=0;for(let i=1;i*hz<140;i++){e+=buf[i];n++}e=e/(n*255);
+      const fl=e-avg;avg=avg*.8+e*.2;                      // onset = jump above the recent low end
+      if(fl>.06&&t-lastHit>200){lastHit=t;beat.level=Math.min(1,.55+fl*3);card.classList.add('hit');setTimeout(()=>card.classList.remove('hit'),90)}
+      else beat.level*=.88;
+      raf=requestAnimationFrame(pump)};
+    const stop=()=>{cancelAnimationFrame(raf);raf=0;const fade=()=>{beat.level*=.85;if(beat.level>.01)requestAnimationFrame(fade);else beat.level=0};fade()};
+    au.addEventListener('playing',()=>{ac&&ac.resume();if(!raf)raf=requestAnimationFrame(pump)});
+    au.addEventListener('pause',stop);au.addEventListener('ended',stop);
     au.addEventListener('play',()=>{btn.classList.add('playing');lab.textContent='Pause'});
     au.addEventListener('pause',()=>{btn.classList.remove('playing');lab.textContent=T('Play preview','Hörprobe abspielen')});
     au.addEventListener('ended',()=>{btn.classList.remove('playing');lab.textContent=T('Play preview','Hörprobe abspielen')})}
