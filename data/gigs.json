@@ -1,0 +1,34 @@
+{
+  "updated": "2026-12-21T10:40:00Z",
+  "source": "resident-advisor",
+  "profile": "https://ra.co/dj/elonbass/tour-dates",
+  "gigs": [
+    {
+      "date": "2026-12-31",
+      "time": "23:00",
+      "title": "Silvester im Graf Karl",
+      "venue": "Graf Karl",
+      "city": "Kassel",
+      "country": "DE",
+      "url": "https://ra.co/events/2559301"
+    },
+    {
+      "date": "2027-01-23",
+      "time": "23:00",
+      "title": "Techno to Trance with Cleopard2000 & EARGASM GOD",
+      "venue": "MÄX",
+      "city": "Zurich",
+      "country": "CH",
+      "url": "https://ra.co/events/2593973"
+    },
+    {
+      "date": "2027-02-12",
+      "time": "20:00",
+      "title": "LAUT BLEIBEN! Charity Rave",
+      "venue": "Schön & Frölich",
+      "city": "Braunschweig",
+      "country": "DE",
+      "url": "https://ra.co/events/2602441"
+    }
+  ]
+}

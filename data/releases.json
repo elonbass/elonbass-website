@@ -1,0 +1,127 @@
+{
+  "updated": "2026-12-21T10:00:00Z",
+  "source": "manual-seed",
+  "artist": "https://open.spotify.com/artist/1aBNQ54UH1JJ2A0JgkaJHr",
+  "releases": [
+    {
+      "id": "60RY3p55NvwWZjCBP9PqGJ",
+      "name": "Aqui",
+      "artists": "Elon Bass, LUXA",
+      "type": "Single",
+      "date": "2026",
+      "url": "https://open.spotify.com/album/60RY3p55NvwWZjCBP9PqGJ",
+      "cover": "img/cover-aqui.webp"
+    },
+    {
+      "id": "47ebdccUy5fAWzRhkfGGC5",
+      "name": "SUB LAUT",
+      "artists": "Morelia, Elon Bass, Plattenlieferant",
+      "type": "Single",
+      "date": "2026",
+      "url": "https://open.spotify.com/album/47ebdccUy5fAWzRhkfGGC5",
+      "cover": "img/cover-sublaut.webp"
+    },
+    {
+      "id": "6wvIlYeaxgsslpneBqq3Ar",
+      "name": "On My Side",
+      "artists": "Elon Bass, Max Ivory",
+      "type": "Single",
+      "date": "2026",
+      "url": "https://open.spotify.com/album/6wvIlYeaxgsslpneBqq3Ar",
+      "cover": "img/cover-onmyside.webp"
+    },
+    {
+      "id": "35JglLF6BtTRj0x0CeIPbH",
+      "name": "TO THE CLUB",
+      "artists": "Elon Bass",
+      "type": "Single",
+      "date": "2026",
+      "url": "https://open.spotify.com/album/35JglLF6BtTRj0x0CeIPbH",
+      "cover": "img/cover-totheclub.webp"
+    },
+    {
+      "id": "3eU5EqaMiCZaQ3di1Tia7D",
+      "name": "Touch Me Baby",
+      "artists": "Elon Bass, Max Ivory",
+      "type": "Single",
+      "date": "2025",
+      "url": "https://open.spotify.com/album/3eU5EqaMiCZaQ3di1Tia7D",
+      "cover": "img/cover-touchmebaby.webp"
+    }
+  ],
+  "popular_source": "manual-seed",
+  "popular": [
+    {
+      "id": "1d2PMswJrEctjjLNq6IPXK",
+      "name": "Mean One",
+      "artists": "Elon Bass, Luciano Bradini",
+      "ms": 278503,
+      "date": "2024-08-02",
+      "url": "https://open.spotify.com/track/1d2PMswJrEctjjLNq6IPXK",
+      "cover": "img/covers/1d2PMswJrEctjjLNq6IPXK.jpg"
+    },
+    {
+      "id": "0vakJFdxAJArNn4TwZgEj8",
+      "name": "BRAUN ZU BUNT",
+      "artists": "Elon Bass, JIGGY, Max Ivory",
+      "ms": 151609,
+      "date": "2025-02-14",
+      "url": "https://open.spotify.com/track/0vakJFdxAJArNn4TwZgEj8",
+      "cover": "img/covers/0vakJFdxAJArNn4TwZgEj8.jpg"
+    },
+    {
+      "id": "79MWxrPPieZ53rM71iaCdZ",
+      "name": "Glitter & Gold",
+      "artists": "Elon Bass, Architactics",
+      "ms": 197250,
+      "date": "2025-07-18",
+      "url": "https://open.spotify.com/track/79MWxrPPieZ53rM71iaCdZ",
+      "cover": "img/covers/79MWxrPPieZ53rM71iaCdZ.jpg"
+    },
+    {
+      "id": "0zqEn5aW7KtE0MujdBE3Ns",
+      "name": "NEVER SOBER",
+      "artists": "Elon Bass",
+      "ms": 275844,
+      "date": "2025-04-18",
+      "url": "https://open.spotify.com/track/0zqEn5aW7KtE0MujdBE3Ns",
+      "cover": "img/covers/0zqEn5aW7KtE0MujdBE3Ns.jpg"
+    },
+    {
+      "id": "5pPuNDX4mhd1tmwZsKfZDT",
+      "name": "SAME OLD",
+      "artists": "Elon Bass",
+      "ms": 139874,
+      "date": "2025-04-04",
+      "url": "https://open.spotify.com/track/5pPuNDX4mhd1tmwZsKfZDT",
+      "cover": "img/covers/5pPuNDX4mhd1tmwZsKfZDT.jpg"
+    },
+    {
+      "id": "6A4oq3okm7amu9uZhNrcMx",
+      "name": "Jump",
+      "artists": "Elon Bass",
+      "ms": 262500,
+      "date": "2024-01-19",
+      "url": "https://open.spotify.com/track/6A4oq3okm7amu9uZhNrcMx",
+      "cover": "img/covers/6A4oq3okm7amu9uZhNrcMx.jpg"
+    },
+    {
+      "id": "1jGNEAY9MBJMh98l1Bgf5b",
+      "name": "Wanna Feel It",
+      "artists": "Elon Bass, BNZN",
+      "ms": 288355,
+      "date": "2023-12-31",
+      "url": "https://open.spotify.com/track/1jGNEAY9MBJMh98l1Bgf5b",
+      "cover": "img/covers/1jGNEAY9MBJMh98l1Bgf5b.jpg"
+    },
+    {
+      "id": "3SkeRwqMX4uyOWuno7raVY",
+      "name": "SOUND GO LOW",
+      "artists": "Antonym, Elon Bass",
+      "ms": 282531,
+      "date": "2025-07-25",
+      "url": "https://open.spotify.com/track/3SkeRwqMX4uyOWuno7raVY",
+      "cover": "img/covers/3SkeRwqMX4uyOWuno7raVY.jpg"
+    }
+  ]
+}

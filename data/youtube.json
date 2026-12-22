@@ -1,0 +1,20 @@
+{
+  "updated": "2026-12-22T00:20:00Z",
+  "source": "manual",
+  "pinned": true,
+  "channel": "https://www.youtube.com/channel/UCsCNwK_pvVdleTQMSVArZJQ",
+  "sets": [
+    {
+      "id": "g_vgWg8NwBs",
+      "title": "ELON BASS @ LKH ARENA",
+      "thumb": "img/set-arena.jpg",
+      "start": 0
+    },
+    {
+      "id": "4F8u4Tqm718",
+      "title": "ELON BASS · Saltarus Podcast #24",
+      "thumb": "img/set-saltarus.jpg",
+      "start": 0
+    }
+  ]
+}

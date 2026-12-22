@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELON BASS</title>
+<meta name="claude:search" content="Website draft for the DJ ELON BASS: one red page with a drifting halftone dot texture, a chrome logo that warps like liquid metal under the cursor, a cut-out portrait over a printed dot block, a countdown to the next single WE DON'T STOP, upcoming shows, the latest YouTube set, a small top-tracks playlist with links to every platform, and a booking card with a turning game-style 3D figure.">
+<meta name="description" content="ELON BASS: next release WE DON'T STOP, upcoming shows, the latest set, top tracks and booking.">
+<link rel="icon" href="img/mark.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="js/lenis.css">
+<style>
+:root{color-scheme:dark;--red:#dc1f2c;--card:rgba(16,6,8,.62);--card-2:rgba(16,6,8,.8);--line:rgba(255,255,255,.12);--ink:#fff;--dim:rgba(255,255,255,.72);--dark:#100608;--ease:cubic-bezier(.16,1,.3,1)}
+html,body{background:var(--red);overflow-x:clip}
+*{box-sizing:border-box;min-width:0}
+/* two families only: Archivo for headings, Inter for text */
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;letter-spacing:-.01em}
+a{color:inherit}
+img,video,canvas{display:block;max-width:100%}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer,.nav{position:relative;z-index:1}
+h1,h2,h3{font-family:Archivo,"Arial Narrow",Impact,sans-serif;font-style:italic;font-stretch:80%;font-weight:900;text-transform:uppercase;line-height:.92;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(40px,6vw,76px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+section{padding:clamp(56px,8vw,104px) 0 0}
+.card{background:var(--card);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;font:800 15px/1 Archivo,sans-serif;font-style:italic;font-stretch:85%;text-transform:uppercase;text-decoration:none;border:0;background:#fff;color:var(--dark);cursor:pointer;transition:transform .2s var(--ease),background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:rgba(255,255,255,.06);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.btn.ghost:hover{background:rgba(255,255,255,.16)}
+.btn[disabled]{cursor:default;opacity:.55;transform:none}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.ico{width:20px;height:20px;fill:currentColor;flex:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.js [data-reveal]{opacity:0;transform:translate3d(0,26px,0);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+.js [data-reveal].is-in{opacity:1;transform:none}
+
+/* section heads */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.head p{margin:0;color:var(--dim);font-size:14px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(16,6,8,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.nav .mark img{height:38px;width:38px}
+.nav ul{display:flex;gap:clamp(14px,2.4vw,28px);list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font:600 14px/44px Inter,sans-serif;white-space:nowrap;color:var(--dim)}
+.nav ul a:hover{color:#fff}
+@media(max-width:640px){.nav .opt{display:none}}
+
+/* hero: logo alone on top, then tiles + cut-out photo */
+.hero{position:relative;padding-block:clamp(20px,3.4vw,44px) 0}
+.hero .logo{position:relative;width:min(1200px,100%);margin:0 auto;aspect-ratio:2172/724;touch-action:pan-y}
+.hero .logo img,.hero .logo canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .logo.gl img{visibility:hidden}
+@media(max-width:760px){.hero .logo{width:calc(100% + 24px);margin:0 -12px}}
+.hero .row{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:end;gap:clamp(16px,3vw,48px);margin-top:clamp(20px,3vw,40px)}
+.hero .text{padding-bottom:clamp(8px,2vw,24px)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:560px}
+.tile{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 22px;text-decoration:none;transition:background .2s,transform .2s var(--ease)}
+.tile:hover{background:var(--card-2);transform:translateY(-2px)}
+.tile b{display:block;font:900 24px/1.05 Archivo,sans-serif;font-style:italic;font-stretch:85%;text-transform:uppercase}
+.tile small{display:block;font-size:13px;color:var(--dim);margin-bottom:4px}
+.tile i{font-style:normal;font-size:22px}
+.socials{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.socials a{display:grid;place-items:center;width:50px;height:50px;text-decoration:none;background:rgba(16,6,8,.45);box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,color .2s}
+.socials a:hover{background:#fff;color:var(--dark)}
+.socials .ico{width:22px;height:22px}
+.socials .ra{font:900 15px/1 Archivo,sans-serif;font-style:italic;letter-spacing:-.02em}
+
+/* cut-out photo: figure breaks out of a dark printed block (George-style overlay) */
+.pop{position:relative;height:clamp(380px,50svh,560px);clip-path:inset(-200px -200px 0 -200px)}
+.pop .blk{position:absolute;inset:24% 0 0 0;background:var(--dark);overflow:hidden}
+.pop .blk::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(220,31,44,.55) 1.4px,transparent 1.9px) 0 0/9px 9px;-webkit-mask:radial-gradient(120% 90% at 70% 100%,#000 10%,transparent 70%);mask:radial-gradient(120% 90% at 70% 100%,#000 10%,transparent 70%)}
+.pop .word{position:absolute;left:4%;top:30%;font:900 clamp(46px,6vw,92px)/.82 Archivo,sans-serif;font-style:italic;font-stretch:75%;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.42);white-space:nowrap;will-change:transform}
+.pop .sun{position:absolute;width:56%;aspect-ratio:1;right:4%;top:2%;border-radius:50%;background:radial-gradient(circle,#ff3445 1.8px,transparent 2.3px) 0 0/8px 8px;opacity:.9;will-change:transform}
+.pop .fig{position:absolute;left:var(--x,71%);bottom:0;height:100%;aspect-ratio:var(--ar);transform:translateX(-50%)}
+.pop .fig img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(12px 8px 0 rgba(40,0,6,.6)) contrast(1.04)}
+.pop .fig::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(16,6,8,.9) 1.1px,transparent 1.6px) 0 0/6px 6px;-webkit-mask:var(--m) bottom/contain no-repeat;mask:var(--m) bottom/contain no-repeat;mix-blend-mode:multiply;opacity:.18;pointer-events:none}
+@media(max-width:860px){
+ .hero .row{grid-template-columns:1fr}
+ .pop .fig{--x:72%}
+ .pop{height:min(540px,108vw)}
+ .tiles{max-width:none}
+}
+
+/* next release: countdown */
+.drop{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(16px,2.4vw,28px);background:var(--card-2)}
+.drop .cov{position:relative}
+.drop .cov img{width:100%;aspect-ratio:1;object-fit:cover}
+.drop .cov .spin{position:absolute;right:-14px;top:-14px;width:96px;height:96px;display:grid;place-items:center;background:var(--red);color:#fff;font:900 14px/1 Archivo,sans-serif;font-style:italic;text-transform:uppercase;text-align:center;transform:rotate(8deg);box-shadow:6px 6px 0 rgba(0,0,0,.35)}
+.kick{display:inline-block;background:#fff;color:var(--dark);font:700 13px/1 Inter,sans-serif;padding:8px 12px;margin-bottom:16px;text-transform:uppercase;letter-spacing:.02em}
+.drop h2{font-size:clamp(56px,9vw,132px)}
+.drop .by{color:var(--dim);font-size:18px;margin:12px 0 22px}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 22px;max-width:520px}
+.count div{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);padding:14px 8px 10px;text-align:center}
+.count b{display:block;font:900 clamp(34px,4.4vw,56px)/1 Archivo,sans-serif;font-style:italic;font-variant-numeric:tabular-nums}
+.count small{display:block;margin-top:6px;font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.wave{display:flex;align-items:center;gap:3px;height:22px}
+.wave i{width:3px;height:30%;background:currentColor;transition:height .2s}
+.playing .wave i{animation:eq .9s ease-in-out infinite alternate}
+.wave i:nth-child(2){animation-delay:-.3s}.wave i:nth-child(3){animation-delay:-.6s}.wave i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{from{height:20%}to{height:100%}}
+@media(max-width:760px){.drop{grid-template-columns:1fr}.drop .cov .spin{right:8px;top:8px;width:80px;height:80px;font-size:12px}}
+
+/* shows: table */
+.gigs{width:100%;border-collapse:collapse}
+.gigs th{background:var(--red);color:#fff;text-align:left;font:600 13px/1 Inter,sans-serif;padding:13px 16px}
+.gigs td{padding:18px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+.gigs td.d{font:900 clamp(28px,3vw,38px)/1 Archivo,sans-serif;font-style:italic;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gigs td.d small{display:block;margin-top:4px;font:500 13px/1.4 Inter,sans-serif;font-style:normal;color:var(--dim)}
+.gigs td.v{font:900 clamp(18px,2vw,24px)/1.1 Archivo,sans-serif;font-style:italic;font-stretch:85%;text-transform:uppercase}
+.gigs td.v span{display:block;margin-top:3px;font:400 14px/1.4 Inter,sans-serif;font-style:normal;text-transform:none;color:var(--dim)}
+.gigs td.cc{color:var(--dim);font-weight:600}
+.gigs td.t{text-align:right}
+.gigs tr:hover td.d{color:#fff;text-shadow:0 0 18px rgba(255,255,255,.35)}
+.shows{padding:10px}
+.more{display:flex;justify-content:flex-end;padding:6px 16px 18px}
+.empty{padding:24px 16px;color:var(--dim)}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--line)}
+.pill:hover{background:#fff;color:var(--dark)}
+.pill.w{background:#fff;color:var(--dark)}
+.pill .ico{width:16px;height:16px}
+@media(max-width:700px){
+ .gigs thead{display:none}
+ .gigs tr{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:16px 6px;border-bottom:1px solid var(--line)}
+ .gigs td{border:0;padding:0}
+ .gigs td.d{grid-row:span 4}
+ .gigs td.t{text-align:left;margin-top:8px}
+}
+
+/* video sets: two side by side */
+.sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,20px)}
+@media(max-width:760px){.sets{grid-template-columns:1fr}}
+.set{padding:10px}
+.set button{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;border:0;padding:0;background:#000;cursor:pointer;color:#fff;text-align:left}
+.set img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.set button:hover img{transform:scale(1.03)}
+.set .play{position:absolute;left:12px;bottom:12px;min-height:42px;padding:0 16px;font-size:14px;pointer-events:none}
+.set iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.set .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 4px 4px}
+.set .meta b{font:900 clamp(17px,1.7vw,21px)/1.05 Archivo,sans-serif;font-style:italic;font-stretch:85%;text-transform:uppercase}
+.set .meta a{flex:none;display:grid;place-items:center;width:38px;height:38px;box-shadow:inset 0 0 0 1px var(--line)}
+.set .meta a:hover{background:#fff;color:var(--dark)}
+
+/* top tracks: small playlist */
+.tracks{list-style:none;margin:0;padding:6px clamp(12px,2vw,22px);counter-reset:n}
+.tracks li{counter-increment:n;border-top:1px solid var(--line)}
+.tracks li:first-child{border-top:0}
+.tracks .tr{display:grid;grid-template-columns:28px 64px minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:12px 0}
+.tracks .tr::before{content:counter(n);font:900 22px/1 Archivo,sans-serif;font-style:italic;color:var(--dim);font-variant-numeric:tabular-nums}
+.tracks img{width:64px;height:64px;object-fit:cover}
+.tracks b{display:block;font:900 20px/1.05 Archivo,sans-serif;font-style:italic;font-stretch:85%;text-transform:uppercase}
+.tracks b em{display:inline-block;vertical-align:3px;margin-left:8px;font:700 11px/1 Inter,sans-serif;font-style:normal;background:var(--red);color:#fff;padding:4px 6px;letter-spacing:.04em}
+.tracks span{font-size:13px;color:var(--dim)}
+.tracks .len{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+.tracks .go{display:flex;gap:6px}
+@media(max-width:600px){.tracks .tr{grid-template-columns:22px 52px minmax(0,1fr)}.tracks img{width:52px;height:52px}.tracks .len{display:none}.tracks .go{grid-column:3}}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,2.4vw,24px);align-items:end}
+.about .stack{display:grid;gap:clamp(16px,2.4vw,24px)}
+.about .pop .sun{left:2%;right:auto;width:64%}
+@media(max-width:900px){.about{grid-template-columns:1fr}}
+.about .bio{padding:clamp(20px,3vw,36px)}
+.about .bio p{font-size:clamp(17px,1.6vw,20px);line-height:1.5;margin:0;max-width:56ch}
+.about .join{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.about .join b{font:900 30px/1 Archivo,sans-serif;font-style:italic;font-stretch:85%;text-transform:uppercase}
+.about .join p{margin:8px 0 0;color:var(--dim)}
+
+/* booking with the turning figure */
+.book{padding:clamp(24px,4vw,48px);background:var(--card-2)}
+.book h2{font-size:clamp(34px,7.4vw,112px);white-space:nowrap}
+.book .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:end;margin-top:clamp(16px,2.4vw,28px)}
+.avatar{position:relative;height:clamp(340px,44vw,480px);background:radial-gradient(circle,rgba(220,31,44,.5) 1.4px,transparent 1.9px) 0 0/9px 9px;box-shadow:inset 0 0 0 1px var(--line)}
+.avatar canvas{position:absolute;inset:0;width:100%;height:100%}
+.avatar small{position:absolute;left:12px;top:12px;font:700 11px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.book p{color:var(--dim);font-size:17px;margin:0 0 24px;max-width:44ch}
+.book .who small{color:var(--dim);font-size:13px}
+.book .who b{display:block;font:900 28px/1 Archivo,sans-serif;font-style:italic;font-stretch:85%;text-transform:uppercase;margin:4px 0 12px}
+.book .mail{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.book .mail a{font-weight:600;overflow-wrap:anywhere}
+.book .btn{min-height:40px;font-size:14px}
+@media(max-width:760px){.book .grid{grid-template-columns:1fr}}
+
+footer{padding:clamp(40px,6vw,64px) 0 40px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer img{height:30px;width:auto}
+footer .legal{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim)}
+
+@media(prefers-reduced-motion:reduce){
+ .js [data-reveal]{opacity:1;transform:none;transition:none}
+ *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-spotify" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol><symbol id="i-youtube" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol><symbol id="i-soundcloud" viewBox="0 0 24 24"><path d="M23.999 14.165c-.052 1.796-1.612 3.169-3.4 3.169h-8.18a.68.68 0 0 1-.675-.683V7.862a.747.747 0 0 1 .452-.724s.75-.513 2.333-.513a5.364 5.364 0 0 1 2.763.755 5.433 5.433 0 0 1 2.57 3.54c.282-.08.574-.121.868-.12.884 0 1.73.358 2.347.992s.948 1.49.922 2.373ZM10.721 8.421c.247 2.98.427 5.697 0 8.672a.264.264 0 0 1-.53 0c-.395-2.946-.22-5.718 0-8.672a.264.264 0 0 1 .53 0ZM9.072 9.448c.285 2.659.37 4.986-.006 7.655a.277.277 0 0 1-.55 0c-.331-2.63-.256-5.02 0-7.655a.277.277 0 0 1 .556 0Zm-1.663-.257c.27 2.726.39 5.171 0 7.904a.266.266 0 0 1-.532 0c-.38-2.69-.257-5.21 0-7.904a.266.266 0 0 1 .532 0Zm-1.647.77a26.108 26.108 0 0 1-.008 7.147.272.272 0 0 1-.542 0 27.955 27.955 0 0 1 0-7.147.275.275 0 0 1 .55 0Zm-1.67 1.769c.421 1.865.228 3.5-.029 5.388a.257.257 0 0 1-.514 0c-.21-1.858-.398-3.549 0-5.389a.272.272 0 0 1 .543 0Zm-1.655-.273c.388 1.897.26 3.508-.01 5.412-.026.28-.514.283-.54 0-.244-1.878-.347-3.54-.01-5.412a.283.283 0 0 1 .56 0Zm-1.668.911c.4 1.268.257 2.292-.026 3.572a.257.257 0 0 1-.514 0c-.241-1.262-.354-2.312-.023-3.572a.283.283 0 0 1 .563 0Z"/></symbol><symbol id="i-applemusic" viewBox="0 0 24 24"><path d="M23.994 6.124a9.23 9.23 0 00-.24-2.19c-.317-1.31-1.062-2.31-2.18-3.043a5.022 5.022 0 00-1.877-.726 10.496 10.496 0 00-1.564-.15c-.04-.003-.083-.01-.124-.013H5.986c-.152.01-.303.017-.455.026-.747.043-1.49.123-2.193.4-1.336.53-2.3 1.452-2.865 2.78-.192.448-.292.925-.363 1.408-.056.392-.088.785-.1 1.18 0 .032-.007.062-.01.093v12.223c.01.14.017.283.027.424.05.815.154 1.624.497 2.373.65 1.42 1.738 2.353 3.234 2.801.42.127.856.187 1.293.228.555.053 1.11.06 1.667.06h11.03a12.5 12.5 0 001.57-.1c.822-.106 1.596-.35 2.295-.81a5.046 5.046 0 001.88-2.207c.186-.42.293-.87.37-1.324.113-.675.138-1.358.137-2.04-.002-3.8 0-7.595-.003-11.393zm-6.423 3.99v5.712c0 .417-.058.827-.244 1.206-.29.59-.76.962-1.388 1.14-.35.1-.706.157-1.07.173-.95.045-1.773-.6-1.943-1.536a1.88 1.88 0 011.038-2.022c.323-.16.67-.25 1.018-.324.378-.082.758-.153 1.134-.24.274-.063.457-.23.51-.516a.904.904 0 00.02-.193c0-1.815 0-3.63-.002-5.443a.725.725 0 00-.026-.185c-.04-.15-.15-.243-.304-.234-.16.01-.318.035-.475.066-.76.15-1.52.303-2.28.456l-2.325.47-1.374.278c-.016.003-.032.01-.048.013-.277.077-.377.203-.39.49-.002.042 0 .086 0 .13-.002 2.602 0 5.204-.003 7.805 0 .42-.047.836-.215 1.227-.278.64-.77 1.04-1.434 1.233-.35.1-.71.16-1.075.172-.96.036-1.755-.6-1.92-1.544-.14-.812.23-1.685 1.154-2.075.357-.15.73-.232 1.108-.31.287-.06.575-.116.86-.177.383-.083.583-.323.6-.714v-.15c0-2.96 0-5.922.002-8.882 0-.123.013-.25.042-.37.07-.285.273-.448.546-.518.255-.066.515-.112.774-.165.733-.15 1.466-.296 2.2-.444l2.27-.46c.67-.134 1.34-.27 2.01-.403.22-.043.442-.088.663-.106.31-.025.523.17.554.482.008.073.012.148.012.223.002 1.91.002 3.822 0 5.732z"/></symbol></svg>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="ELON BASS, back to top"><img src="img/mark.png" alt=""></a>
+    <ul>
+      <li><a href="#release">Release</a></li>
+      <li><a href="#shows">Shows</a></li>
+      <li class="opt"><a href="#set">Video sets</a></li>
+      <li class="opt"><a href="#tracks">Top tracks</a></li>
+      <li><a href="#booking">Booking</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <h1 class="logo" id="logo"><img src="img/logo.webp" alt="ELON BASS"></h1>
+    <div class="row">
+      <div class="text">
+        <div class="tiles">
+          <a class="tile card" href="#tracks"><div><small>Top tracks</small><b>Take a listen</b></div><i>▶</i></a>
+          <a class="tile card" href="#shows" id="next-tile"><div><small>Next show</small><b id="next-show">See dates</b></div><i>→</i></a>
+        </div>
+        <ul class="socials" aria-label="ELON BASS online">
+          <li><a href="https://open.spotify.com/artist/1aBNQ54UH1JJ2A0JgkaJHr" target="_blank" rel="noopener" aria-label="Spotify" title="Spotify"><svg class="ico"><use href="#i-spotify"/></svg></a></li>
+          <li><a href="https://www.instagram.com/svgakaelonbass/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg class="ico"><use href="#i-instagram"/></svg></a></li>
+          <li><a href="https://www.youtube.com/channel/UCsCNwK_pvVdleTQMSVArZJQ" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg class="ico"><use href="#i-youtube"/></svg></a></li>
+          <li><a href="https://soundcloud.com/tipsy-dreamer/elon-bass-luxa-aqui" target="_blank" rel="noopener" aria-label="SoundCloud" title="SoundCloud"><svg class="ico"><use href="#i-soundcloud"/></svg></a></li>
+          <li><a href="https://ra.co/dj/elonbass" target="_blank" rel="noopener" aria-label="Resident Advisor" title="Resident Advisor"><span class="ra">RA</span></a></li>
+        </ul>
+      </div>
+      <div class="pop" data-pop>
+        <div class="blk"><span class="word" data-depth="-.06">ELON<br>BASS</span></div>
+        <div class="sun" data-depth=".14"></div>
+        <div class="fig" style="--ar:718/1100;--m:url(img/jonas-1.webp)"><img src="img/jonas-1.webp" alt="ELON BASS" width="718" height="1100" fetchpriority="high"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="release" aria-labelledby="rel-h">
+    <div class="wrap">
+      <div class="drop card" data-reveal>
+        <div class="cov"><img id="nr-cover" src="img/cover-wedontstop.webp" alt="Cover of WE DON'T STOP"><span class="spin" id="nr-badge">22.01</span></div>
+        <div>
+          <span class="kick" id="nr-kick">New single · 22.01.2027</span>
+          <h2 id="rel-h">WE DON'T STOP</h2>
+          <p class="by" id="nr-by">ELON BASS</p>
+          <div class="count" id="count" aria-live="off">
+            <div><b data-u="d">00</b><small>Days</small></div>
+            <div><b data-u="h">00</b><small>Hours</small></div>
+            <div><b data-u="m">00</b><small>Min</small></div>
+            <div><b data-u="s">00</b><small>Sec</small></div>
+          </div>
+          <div class="btns">
+            <button class="btn" type="button" id="nr-play" disabled><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="nr-play-t">Preview soon</span></button>
+            <a class="btn ghost" id="nr-save" aria-disabled="true">Pre-save soon</a>
+          </div>
+          <audio id="nr-audio" preload="none"></audio>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shows" aria-labelledby="sh-h">
+    <div class="wrap">
+      <div class="head"><h2 id="sh-h" data-reveal>Upcoming shows</h2><p id="sh-count"></p></div>
+      <div class="card" data-reveal>
+        <div class="shows" id="showlist"></div>
+        <div class="more"><a class="btn" href="https://ra.co/dj/elonbass/tour-dates" target="_blank" rel="noopener" id="ra-all">All dates on RA ↗</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="set" aria-labelledby="set-h">
+    <div class="wrap">
+      <div class="head"><h2 id="set-h" data-reveal>Video sets</h2><p>Plays from YouTube on click</p></div>
+      <div class="sets" id="sets"></div>
+    </div>
+  </section>
+
+  <section id="tracks" aria-labelledby="tr-h">
+    <div class="wrap">
+      <div class="head"><h2 id="tr-h" data-reveal>Top tracks</h2><p>Stream on Spotify, Apple Music, Amazon, Deezer, Tidal and more</p></div>
+      <ol class="tracks card" id="trlist" data-reveal></ol>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="ab-h">
+    <div class="wrap">
+      <div class="head"><h2 id="ab-h" data-reveal>About</h2></div>
+      <div class="about">
+        <div class="pop" data-pop data-reveal>
+          <div class="blk"><span class="word" data-depth="-.06">ELON<br>BASS</span></div>
+          <div class="sun" data-depth=".12"></div>
+          <div class="fig" style="--ar:730/1100;--m:url(img/jonas-2.webp)"><img src="img/jonas-2.webp" alt="ELON BASS" width="730" height="1100" loading="lazy"></div>
+        </div>
+        <div class="stack">
+          <div class="bio card" data-reveal><p>ELON BASS is a dynamic DJ known for high-energy sets that blend trance with driving, bounce-leaning techno. Having built a strong reputation in iconic European clubs, he recently expanded his global presence with a 2026 US tour. His high-octane style carries into his discography, with tracks like “Mean One” and “Never Sober” reaching millions of streams.</p></div>
+          <div class="join card" data-reveal style="--i:1">
+            <div><b>Join the Inner Circle</b><p>New releases, sneak peeks and show dates first.</p></div>
+            <a class="btn" href="https://c7ca7c90.sibforms.com/serve/MUIFAJQ5UmzpmMT0KNKi1f750qq8ihTsPR1gqobRabkDQEyYQ6SlPKuAcyqaMlmHuhxiF7-ne9CGxFq-KpW89kpqtbP9ThBsQ-wvRn33QSASqbkV544ozta4Gfhnrgknnf1sZJL6HW4-Yjey_vihgs2ICq9BHMq8nLfQ-DPYqJnzn6kP_Hlg244NTsqg87eeEooHGe3Sj3_wFzcq_A==" target="_blank" rel="noopener">Join ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking" aria-labelledby="bk-h">
+    <div class="wrap">
+      <div class="book card" data-reveal>
+        <h2 id="bk-h">Book ELON BASS</h2>
+        <div class="grid">
+          <div class="avatar" id="avatar"><small>Player 1</small></div>
+          <div>
+            <p>Bookings via Hyper Dreams. The team gets back to you.</p>
+            <div class="who">
+              <small>Booking</small>
+              <b>Hyper Dreams</b>
+              <div class="mail">
+                <a href="mailto:jade@hyper-dreams.com">jade@hyper-dreams.com</a>
+                <button class="btn ghost" type="button" id="copy">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo.webp" alt="ELON BASS">
+    <div class="legal"><span>© <span id="yr">2026</span> ELON BASS</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+  </div>
+</footer>
+
+<script src="js/lenis.min.js"></script>
+<script src="js/halftone.js"></script>
+<script src="js/rd-logo.js"></script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https:\/\//.test(u||'')||/^(img|audio)\/[\w./-]+$/.test(u||'')?u:'#';
+const EB=s=>String(s??'').replace(/elon\s*bass/gi,'ELON BASS');   // the name is always written in capitals
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const load=n=>fetch(`data/${n}.json`,{cache:'no-cache'}).then(r=>r.json());
+const day=s=>{const [y,m,d]=String(s).slice(0,10).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const dd=d=>`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}`;
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const SP='<svg class="ico"><use href="#i-spotify"/></svg>';
+
+/* one scroll loop */
+const subs=new Set();
+let lenis=null;
+if(!reduced&&window.Lenis) lenis=new Lenis({lerp:.09,smoothWheel:true,wheelMultiplier:.9});
+const loop=t=>{lenis?.raf(t);subs.forEach(f=>f(t));requestAnimationFrame(loop)};
+requestAnimationFrame(loop);
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{offset:-70,duration:1.4}):t.scrollIntoView()}));
+
+/* reveals */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+const watch=()=>document.querySelectorAll('[data-reveal]:not(.is-in)').forEach(el=>io?io.observe(el):el.classList.add('is-in'));
+new MutationObserver(watch).observe(document.body,{childList:true,subtree:true});
+watch();
+
+/* cut-out photos: dot sun and outline name drift at different speeds */
+if(!reduced) document.querySelectorAll('[data-pop]').forEach(p=>{
+  const ls=[...p.querySelectorAll('[data-depth]')].map(el=>[el,+el.dataset.depth]);
+  subs.add(()=>{const r=p.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)return;
+    const c=r.top+r.height/2-innerHeight/2;
+    ls.forEach(([el,d])=>el.style.transform=`translate3d(0,${(c*d).toFixed(1)}px,0)`)});
+});
+
+/* logo: warps under the cursor */
+const rd=window.RDLogo?RDLogo(document.getElementById('logo'),'img/logo.webp',{reduced}):null;
+
+/* next release: countdown + preview + pre-save */
+load('next-release').then(n=>{
+  const target=new Date(n.date),d=isNaN(target)?null:target;
+  if(n.title){document.getElementById('rel-h').textContent=n.title;document.getElementById('nr-cover').alt=`Cover of ${n.title}`}
+  if(n.cover) document.getElementById('nr-cover').src=url(n.cover);
+  document.getElementById('nr-by').textContent=EB(n.artists||'ELON BASS');
+  const ds=String(n.date||'').slice(0,10).split('-');
+  if(d&&ds.length===3){const s=`${ds[2]}.${ds[1]}.${ds[0]}`;document.getElementById('nr-kick').textContent=`New single · ${s}`;document.getElementById('nr-badge').textContent=`${ds[2]}.${ds[1]}`}
+  const box=document.getElementById('count'),u=k=>box.querySelector(`[data-u="${k}"]`),p2=v=>String(v).padStart(2,'0');
+  const tick=()=>{if(!d)return;let ms=Math.max(0,d-Date.now());
+    if(!ms){document.getElementById('nr-kick').textContent='Out now';document.getElementById('nr-badge').textContent='Out now'}
+    const D=Math.floor(ms/864e5);ms-=D*864e5;const H=Math.floor(ms/36e5);ms-=H*36e5;const M=Math.floor(ms/6e4);const S=Math.floor((ms-M*6e4)/1e3);
+    u('d').textContent=p2(D);u('h').textContent=p2(H);u('m').textContent=p2(M);u('s').textContent=p2(S)};
+  tick();setInterval(tick,1000);
+  const btn=document.getElementById('nr-play'),au=document.getElementById('nr-audio'),lab=document.getElementById('nr-play-t');
+  if(n.preview){au.src=url(n.preview);btn.disabled=false;lab.textContent='Play preview';
+    btn.addEventListener('click',()=>{if(au.paused){au.play().catch(()=>{})}else au.pause()});
+    au.addEventListener('play',()=>{btn.classList.add('playing');lab.textContent='Pause'});
+    au.addEventListener('pause',()=>{btn.classList.remove('playing');lab.textContent='Play preview'});
+    au.addEventListener('ended',()=>{btn.classList.remove('playing');lab.textContent='Play preview'})}
+  const sv=document.getElementById('nr-save');
+  if(n.presave){sv.href=url(n.presave);sv.target='_blank';sv.rel='noopener';sv.removeAttribute('aria-disabled');sv.classList.remove('ghost');sv.textContent='Pre-save ↗'}
+}).catch(()=>{});
+
+/* shows: at least the next 3 (up to 5) */
+load('gigs').then(g=>{
+  const t=today(),all=(g.gigs||[]).filter(x=>day(x.date)>=t).sort((a,b)=>a.date.localeCompare(b.date)),list=all.slice(0,5);
+  document.getElementById('sh-count').textContent=all.length?`${all.length} ${all.length===1?'show':'shows'} announced`:'';
+  document.getElementById('showlist').innerHTML=list.length?`<table class="gigs"><thead><tr><th>Date</th><th>Venue</th><th>City</th><th>CC</th><th></th></tr></thead><tbody>${list.map(x=>{const d=day(x.date);return`
+    <tr><td class="d">${dd(d)}<small>${WD[d.getDay()]} · ${MON[d.getMonth()]} ${d.getFullYear()}${x.time?` · ${esc(x.time)}`:''}</small></td>
+    <td class="v">${esc(EB(x.venue))}<span>${esc(EB(x.title))}</span></td>
+    <td>${esc(x.city)}</td><td class="cc">${esc(x.country)}</td>
+    <td class="t"><a class="pill w" href="${esc(url(x.url))}" target="_blank" rel="noopener">Tickets ↗</a></td></tr>`}).join('')}</tbody></table>`:`<div class="empty">No shows announced right now. Join the Inner Circle to hear first.</div>`;
+  if(g.profile) document.getElementById('ra-all').href=url(g.profile);
+  if(all[0]) document.getElementById('next-show').textContent=`${dd(day(all[0].date))} ${all[0].city}`;
+}).catch(()=>{});
+
+/* video sets: local thumbnails, the video itself loads only on click */
+const vid=v=>String(v||'').replace(/[^\w-]/g,'');
+const drawSets=list=>{
+  const box=document.getElementById('sets');
+  box.innerHTML=list.map((x,k)=>`<div class="set card" data-reveal style="--i:${k}">
+    <button type="button" data-k="${k}" aria-label="Play ${esc(EB(x.title))}"><img src="${esc(url(x.thumb||''))}" alt="" loading="lazy"><span class="btn play">▶ Play</span></button>
+    <div class="meta"><b>${esc(EB(x.title))}</b><a href="https://www.youtube.com/watch?v=${vid(x.id)}" target="_blank" rel="noopener" aria-label="Watch on YouTube" title="YouTube"><svg class="ico"><use href="#i-youtube"/></svg></a></div></div>`).join('');
+  box.querySelectorAll('button[data-k]').forEach(b=>b.addEventListener('click',()=>{const x=list[+b.dataset.k],st=Number(x.start)||0;
+    b.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${vid(x.id)}?autoplay=1${st?`&start=${st}`:''}" title="${esc(EB(x.title))}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`}));
+};
+const SETS=[{id:'g_vgWg8NwBs',title:'ELON BASS @ LKH ARENA',thumb:'img/set-arena.jpg'},{id:'4F8u4Tqm718',title:'ELON BASS · Saltarus Podcast #24',thumb:'img/set-saltarus.jpg'}];
+drawSets(SETS);
+load('youtube').then(y=>{const l=(y.sets&&y.sets.length?y.sets:y.latestSet?[y.latestSet]:[]).slice(0,2);if(l.length)drawSets(l)}).catch(()=>{});
+
+/* top tracks: newest single first, then the most played */
+load('releases').then(r=>{
+  const mmss=ms=>`${Math.floor(ms/60000)}:${String(Math.round(ms/1000)%60).padStart(2,'0')}`;
+  const L=r.releases?.[0],rows=[];
+  if(L) rows.push({name:L.name,artists:L.artists,cover:L.cover,url:L.url,stream:`https://album.link/s/${String(L.id).replace(/[^\w]/g,'')}`,isNew:true});
+  (r.popular||[]).filter(x=>!L||x.name.toLowerCase()!==String(L.name).toLowerCase()).slice(0,L?4:5)
+    .forEach(x=>rows.push({...x,stream:`https://song.link/s/${String(x.id).replace(/[^\w]/g,'')}`}));
+  document.getElementById('trlist').innerHTML=rows.map(x=>`
+    <li><div class="tr">
+      <img src="${esc(url(x.cover))}" alt="" loading="lazy">
+      <div><b>${esc(x.name)}${x.isNew?'<em>NEW</em>':''}</b><span>${esc(EB(x.artists))}</span></div>
+      <span class="len">${x.ms?mmss(x.ms):''}</span>
+      <div class="go">
+        <a class="pill w" href="${esc(url(x.stream))}" target="_blank" rel="noopener" aria-label="Stream ${esc(x.name)} on any platform">Stream ↗</a>
+        <a class="pill" href="${esc(url(x.url))}" target="_blank" rel="noopener" aria-label="${esc(x.name)} on Spotify" title="Spotify">${SP}</a>
+      </div></div></li>`).join('');
+}).catch(()=>{});
+
+document.getElementById('copy').addEventListener('click',async e=>{
+  try{await navigator.clipboard.writeText('jade@hyper-dreams.com');e.target.textContent='Copied'}catch{e.target.textContent='Select it'}
+  setTimeout(()=>e.target.textContent='Copy',1800);
+});
+document.getElementById('yr').textContent=new Date().getFullYear();
+window.__rd=rd;
+}
+</script>
+<script type="module">
+// 3D figure: loads three.js only when the booking card comes near
+const host=document.getElementById('avatar');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const go=()=>import('./js/avatar.js').then(m=>{window.__avatar=m.mountAvatar(host,{reduced})}).catch(()=>{});
+if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();go()}},{rootMargin:'800px 0px'});o.observe(host)}else go();
+</script>
+</body>
+</html>
