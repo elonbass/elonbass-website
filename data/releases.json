@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T10:00:00Z",
+  "updated": "2026-12-22T13:09:38.796Z",
   "source": "manual-seed",
   "artist": "https://open.spotify.com/artist/1aBNQ54UH1JJ2A0JgkaJHr",
   "releases": [
@@ -49,12 +49,12 @@
       "cover": "img/cover-touchmebaby.webp"
     }
   ],
-  "popular_source": "manual-seed",
+  "popular_source": "spotify",
   "popular": [
     {
       "id": "1d2PMswJrEctjjLNq6IPXK",
       "name": "Mean One",
-      "artists": "Elon Bass, Luciano Bradini",
+      "artists": "Elon Bass, Luciano Bradini",
       "ms": 278503,
       "date": "2024-08-02",
       "url": "https://open.spotify.com/track/1d2PMswJrEctjjLNq6IPXK",
@@ -63,7 +63,7 @@
     {
       "id": "0vakJFdxAJArNn4TwZgEj8",
       "name": "BRAUN ZU BUNT",
-      "artists": "Elon Bass, JIGGY, Max Ivory",
+      "artists": "Elon Bass, JIGGY, Max Ivory",
       "ms": 151609,
       "date": "2025-02-14",
       "url": "https://open.spotify.com/track/0vakJFdxAJArNn4TwZgEj8",
@@ -72,7 +72,7 @@
     {
       "id": "79MWxrPPieZ53rM71iaCdZ",
       "name": "Glitter & Gold",
-      "artists": "Elon Bass, Architactics",
+      "artists": "Elon Bass, Architactics",
       "ms": 197250,
       "date": "2025-07-18",
       "url": "https://open.spotify.com/track/79MWxrPPieZ53rM71iaCdZ",
@@ -108,7 +108,7 @@
     {
       "id": "1jGNEAY9MBJMh98l1Bgf5b",
       "name": "Wanna Feel It",
-      "artists": "Elon Bass, BNZN",
+      "artists": "Elon Bass, BNZN",
       "ms": 288355,
       "date": "2023-12-31",
       "url": "https://open.spotify.com/track/1jGNEAY9MBJMh98l1Bgf5b",
@@ -117,7 +117,7 @@
     {
       "id": "3SkeRwqMX4uyOWuno7raVY",
       "name": "SOUND GO LOW",
-      "artists": "Antonym, Elon Bass",
+      "artists": "Antonym, Elon Bass",
       "ms": 282531,
       "date": "2025-07-25",
       "url": "https://open.spotify.com/track/3SkeRwqMX4uyOWuno7raVY",
