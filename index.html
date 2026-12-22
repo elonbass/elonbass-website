@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');
+{const q=new URLSearchParams(location.search).get('lang');window.LANG=q==='de'||q==='en'?q:(/^de\b/i.test(navigator.language||'')?'de':'en');document.documentElement.lang=window.LANG}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ELON BASS</title>
@@ -48,6 +49,11 @@ section{padding:clamp(56px,8vw,104px) 0 0}
 .nav ul{display:flex;gap:clamp(14px,2.4vw,28px);list-style:none;margin:0;padding:0}
 .nav ul a{text-decoration:none;font:600 14px/44px Inter,sans-serif;white-space:nowrap;color:var(--dim)}
 .nav ul a:hover{color:#fff}
+.nav .lang{display:flex;flex:none;box-shadow:inset 0 0 0 1px var(--line)}
+.nav .lang a{display:grid;place-items:center;min-width:38px;height:32px;padding:0 8px;font:700 12px/1 Inter,sans-serif;letter-spacing:.04em;text-decoration:none;color:var(--dim)}
+.nav .lang a:hover{color:#fff}
+.nav .lang a[aria-current]{background:#fff;color:var(--dark)}
+.nav .right{display:flex;align-items:center;gap:clamp(12px,2vw,24px)}
 @media(max-width:640px){.nav .opt{display:none}}
 
 /* hero: logo alone on top, then tiles + cut-out photo */
@@ -203,13 +209,16 @@ footer .legal{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim)}
 <header class="nav" aria-label="Main">
   <div class="wrap">
     <a class="mark" href="#top" aria-label="ELON BASS, back to top"><img src="img/mark.png" alt=""></a>
+    <div class="right">
     <ul>
       <li><a href="#release">Release</a></li>
       <li><a href="#shows">Shows</a></li>
-      <li class="opt"><a href="#set">Video sets</a></li>
+      <li class="opt"><a href="#set" data-de="Video-Sets">Video sets</a></li>
       <li class="opt"><a href="#tracks">Top tracks</a></li>
       <li><a href="#booking">Booking</a></li>
     </ul>
+    <nav class="lang" aria-label="Language / Sprache"><a href="?lang=en" hreflang="en" data-l="en">EN</a><a href="?lang=de" hreflang="de" data-l="de">DE</a></nav>
+    </div>
   </div>
 </header>
 
@@ -219,8 +228,8 @@ footer .legal{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim)}
     <div class="row">
       <div class="text">
         <div class="tiles">
-          <a class="tile card" href="#tracks"><div><small>Top tracks</small><b>Take a listen</b></div><i>▶</i></a>
-          <a class="tile card" href="#shows" id="next-tile"><div><small>Next show</small><b id="next-show">See dates</b></div><i>→</i></a>
+          <a class="tile card" href="#tracks"><div><small>Top tracks</small><b data-de="Reinhören">Take a listen</b></div><i>▶</i></a>
+          <a class="tile card" href="#shows" id="next-tile"><div><small data-de="Nächste Show">Next show</small><b id="next-show" data-de="Termine">See dates</b></div><i>→</i></a>
         </div>
         <ul class="socials" aria-label="ELON BASS online">
           <li><a href="https://open.spotify.com/artist/1aBNQ54UH1JJ2A0JgkaJHr" target="_blank" rel="noopener" aria-label="Spotify" title="Spotify"><svg class="ico"><use href="#i-spotify"/></svg></a></li>
@@ -243,18 +252,18 @@ footer .legal{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim)}
       <div class="drop card" data-reveal>
         <div class="cov"><img id="nr-cover" src="img/cover-wedontstop.webp" alt="Cover of WE DON'T STOP"><span class="spin" id="nr-badge">22.01</span></div>
         <div>
-          <span class="kick" id="nr-kick">New single · 22.01.2027</span>
+          <span class="kick" id="nr-kick" data-de="Neue Single · 22.01.2027">New single · 22.01.2027</span>
           <h2 id="rel-h">WE DON'T STOP</h2>
           <p class="by" id="nr-by">ELON BASS</p>
           <div class="count" id="count" aria-live="off">
-            <div><b data-u="d">00</b><small>Days</small></div>
-            <div><b data-u="h">00</b><small>Hours</small></div>
+            <div><b data-u="d">00</b><small data-de="Tage">Days</small></div>
+            <div><b data-u="h">00</b><small data-de="Std">Hours</small></div>
             <div><b data-u="m">00</b><small>Min</small></div>
-            <div><b data-u="s">00</b><small>Sec</small></div>
+            <div><b data-u="s">00</b><small data-de="Sek">Sec</small></div>
           </div>
           <div class="btns">
-            <button class="btn" type="button" id="nr-play" disabled><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="nr-play-t">Preview soon</span></button>
-            <a class="btn ghost" id="nr-save" aria-disabled="true">Pre-save soon</a>
+            <button class="btn" type="button" id="nr-play" disabled><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="nr-play-t" data-de="Hörprobe bald">Preview soon</span></button>
+            <a class="btn ghost" id="nr-save" aria-disabled="true" data-de="Pre-Save bald">Pre-save soon</a>
           </div>
           <audio id="nr-audio" preload="none"></audio>
         </div>
@@ -264,31 +273,31 @@ footer .legal{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim)}
 
   <section id="shows" aria-labelledby="sh-h">
     <div class="wrap">
-      <div class="head"><h2 id="sh-h" data-reveal>Upcoming shows</h2><p id="sh-count"></p></div>
+      <div class="head"><h2 id="sh-h" data-reveal data-de="Nächste Shows">Upcoming shows</h2><p id="sh-count"></p></div>
       <div class="card" data-reveal>
         <div class="shows" id="showlist"></div>
-        <div class="more"><a class="btn" href="https://ra.co/dj/elonbass/tour-dates" target="_blank" rel="noopener" id="ra-all">All dates on RA ↗</a></div>
+        <div class="more"><a class="btn" href="https://ra.co/dj/elonbass/tour-dates" target="_blank" rel="noopener" id="ra-all" data-de="Alle Termine auf RA ↗">All dates on RA ↗</a></div>
       </div>
     </div>
   </section>
 
   <section id="set" aria-labelledby="set-h">
     <div class="wrap">
-      <div class="head"><h2 id="set-h" data-reveal>Video sets</h2><p>Plays from YouTube on click</p></div>
+      <div class="head"><h2 id="set-h" data-reveal data-de="Video-Sets">Video sets</h2><p data-de="Wird erst beim Klick von YouTube geladen">Plays from YouTube on click</p></div>
       <div class="sets" id="sets"></div>
     </div>
   </section>
 
   <section id="tracks" aria-labelledby="tr-h">
     <div class="wrap">
-      <div class="head"><h2 id="tr-h" data-reveal>Top tracks</h2><p>Stream on Spotify, Apple Music, Amazon, Deezer, Tidal and more</p></div>
+      <div class="head"><h2 id="tr-h" data-reveal>Top tracks</h2><p data-de="Auf Spotify, Apple Music, Amazon, Deezer, Tidal und mehr streamen">Stream on Spotify, Apple Music, Amazon, Deezer, Tidal and more</p></div>
       <ol class="tracks card" id="trlist" data-reveal></ol>
     </div>
   </section>
 
   <section id="about" aria-labelledby="ab-h">
     <div class="wrap">
-      <div class="head"><h2 id="ab-h" data-reveal>About</h2></div>
+      <div class="head"><h2 id="ab-h" data-reveal data-de="Bio">About</h2></div>
       <div class="about">
         <div class="pop" data-pop data-reveal>
           <div class="blk"><span class="word" data-depth="-.06">ELON<br>BASS</span></div>
@@ -296,10 +305,10 @@ footer .legal{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim)}
           <div class="fig" style="--ar:730/1100;--m:url(img/jonas-2.webp)"><img src="img/jonas-2.webp" alt="ELON BASS" width="730" height="1100" loading="lazy"></div>
         </div>
         <div class="stack">
-          <div class="bio card" data-reveal><p>ELON BASS is a dynamic DJ known for high-energy sets that blend trance with driving, bounce-leaning techno. Having built a strong reputation in iconic European clubs, he recently expanded his global presence with a 2026 US tour. His high-octane style carries into his discography, with tracks like “Mean One” and “Never Sober” reaching millions of streams.</p></div>
+          <div class="bio card" data-reveal><p data-de="ELON BASS steht für energiegeladene Sets, in denen Trance auf treibenden, bouncigen Techno trifft. Nachdem er sich in den großen Clubs Europas einen Namen gemacht hat, ging es 2026 zum ersten Mal auf US-Tour. Dieselbe Energie steckt in seinen Releases: Tracks wie „Mean One“ und „Never Sober“ haben Millionen Streams.">ELON BASS is a dynamic DJ known for high-energy sets that blend trance with driving, bounce-leaning techno. Having built a strong reputation in iconic European clubs, he recently expanded his global presence with a 2026 US tour. His high-octane style carries into his discography, with tracks like “Mean One” and “Never Sober” reaching millions of streams.</p></div>
           <div class="join card" data-reveal style="--i:1">
-            <div><b>Join the Inner Circle</b><p>New releases, sneak peeks and show dates first.</p></div>
-            <a class="btn" href="https://c7ca7c90.sibforms.com/serve/MUIFAJQ5UmzpmMT0KNKi1f750qq8ihTsPR1gqobRabkDQEyYQ6SlPKuAcyqaMlmHuhxiF7-ne9CGxFq-KpW89kpqtbP9ThBsQ-wvRn33QSASqbkV544ozta4Gfhnrgknnf1sZJL6HW4-Yjey_vihgs2ICq9BHMq8nLfQ-DPYqJnzn6kP_Hlg244NTsqg87eeEooHGe3Sj3_wFzcq_A==" target="_blank" rel="noopener">Join ↗</a>
+            <div><b data-de="Werde Teil des Inner Circle">Join the Inner Circle</b><p data-de="Neue Releases, Sneak Peeks und Showtermine als Erstes.">New releases, sneak peeks and show dates first.</p></div>
+            <a class="btn" href="https://c7ca7c90.sibforms.com/serve/MUIFAJQ5UmzpmMT0KNKi1f750qq8ihTsPR1gqobRabkDQEyYQ6SlPKuAcyqaMlmHuhxiF7-ne9CGxFq-KpW89kpqtbP9ThBsQ-wvRn33QSASqbkV544ozta4Gfhnrgknnf1sZJL6HW4-Yjey_vihgs2ICq9BHMq8nLfQ-DPYqJnzn6kP_Hlg244NTsqg87eeEooHGe3Sj3_wFzcq_A==" target="_blank" rel="noopener" data-de="Beitreten ↗">Join ↗</a>
           </div>
         </div>
       </div>
@@ -309,17 +318,17 @@ footer .legal{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim)}
   <section id="booking" aria-labelledby="bk-h">
     <div class="wrap">
       <div class="book card" data-reveal>
-        <h2 id="bk-h">Book ELON BASS</h2>
+        <h2 id="bk-h" data-de="ELON BASS buchen">Book ELON BASS</h2>
         <div class="grid">
           <div class="avatar" id="avatar"><small>Player 1</small></div>
           <div>
-            <p>Bookings via Hyper Dreams. The team gets back to you.</p>
+            <p data-de="Bookings laufen über Hyper Dreams. Das Team meldet sich bei dir.">Bookings via Hyper Dreams. The team gets back to you.</p>
             <div class="who">
               <small>Booking</small>
               <b>Hyper Dreams</b>
               <div class="mail">
                 <a href="mailto:jade@hyper-dreams.com">jade@hyper-dreams.com</a>
-                <button class="btn ghost" type="button" id="copy">Copy</button>
+                <button class="btn ghost" type="button" id="copy" data-de="Kopieren">Copy</button>
               </div>
             </div>
           </div>
@@ -349,9 +358,16 @@ const load=n=>fetch(`data/${n}.json`,{cache:'no-cache'}).then(r=>r.json());
 const day=s=>{const [y,m,d]=String(s).slice(0,10).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
 const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
 const dd=d=>`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}`;
-const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
 const SP='<svg class="ico"><use href="#i-spotify"/></svg>';
+/* language: English by default, German via ?lang=de or a German browser */
+const DE=window.LANG==='de',T=(en,de)=>DE?de:en;
+if(DE){document.querySelectorAll('[data-de]').forEach(el=>el.textContent=el.dataset.de);
+  document.querySelector('meta[name=description]').content='ELON BASS: neue Single WE DON\'T STOP, nächste Shows, Video-Sets, Top Tracks und Booking.'}
+document.querySelectorAll('.lang a').forEach(a=>{if(a.dataset.l===window.LANG)a.setAttribute('aria-current','true')});
+
+const MON=T(['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez']);
+const WD=T(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],['So','Mo','Di','Mi','Do','Fr','Sa']);
 
 /* one scroll loop */
 const subs=new Set();
@@ -381,23 +397,23 @@ const rd=window.RDLogo?RDLogo(document.getElementById('logo'),'img/logo.webp',{r
 /* next release: countdown + preview + pre-save */
 load('next-release').then(n=>{
   const target=new Date(n.date),d=isNaN(target)?null:target;
-  if(n.title){document.getElementById('rel-h').textContent=n.title;document.getElementById('nr-cover').alt=`Cover of ${n.title}`}
+  if(n.title){document.getElementById('rel-h').textContent=n.title;document.getElementById('nr-cover').alt=T(`Cover of ${n.title}`,`Cover von ${n.title}`)}
   if(n.cover) document.getElementById('nr-cover').src=url(n.cover);
   document.getElementById('nr-by').textContent=EB(n.artists||'ELON BASS');
   const ds=String(n.date||'').slice(0,10).split('-');
-  if(d&&ds.length===3){const s=`${ds[2]}.${ds[1]}.${ds[0]}`;document.getElementById('nr-kick').textContent=`New single · ${s}`;document.getElementById('nr-badge').textContent=`${ds[2]}.${ds[1]}`}
+  if(d&&ds.length===3){const s=`${ds[2]}.${ds[1]}.${ds[0]}`;document.getElementById('nr-kick').textContent=T('New single · ','Neue Single · ')+s;document.getElementById('nr-badge').textContent=`${ds[2]}.${ds[1]}`}
   const box=document.getElementById('count'),u=k=>box.querySelector(`[data-u="${k}"]`),p2=v=>String(v).padStart(2,'0');
   const tick=()=>{if(!d)return;let ms=Math.max(0,d-Date.now());
-    if(!ms){document.getElementById('nr-kick').textContent='Out now';document.getElementById('nr-badge').textContent='Out now'}
+    if(!ms){const o=T('Out now','Jetzt draußen');document.getElementById('nr-kick').textContent=o;document.getElementById('nr-badge').textContent=o}
     const D=Math.floor(ms/864e5);ms-=D*864e5;const H=Math.floor(ms/36e5);ms-=H*36e5;const M=Math.floor(ms/6e4);const S=Math.floor((ms-M*6e4)/1e3);
     u('d').textContent=p2(D);u('h').textContent=p2(H);u('m').textContent=p2(M);u('s').textContent=p2(S)};
   tick();setInterval(tick,1000);
   const btn=document.getElementById('nr-play'),au=document.getElementById('nr-audio'),lab=document.getElementById('nr-play-t');
-  if(n.preview){au.src=url(n.preview);btn.disabled=false;lab.textContent='Play preview';
+  if(n.preview){au.src=url(n.preview);btn.disabled=false;lab.textContent=T('Play preview','Hörprobe abspielen');
     btn.addEventListener('click',()=>{if(au.paused){au.play().catch(()=>{})}else au.pause()});
     au.addEventListener('play',()=>{btn.classList.add('playing');lab.textContent='Pause'});
-    au.addEventListener('pause',()=>{btn.classList.remove('playing');lab.textContent='Play preview'});
-    au.addEventListener('ended',()=>{btn.classList.remove('playing');lab.textContent='Play preview'})}
+    au.addEventListener('pause',()=>{btn.classList.remove('playing');lab.textContent=T('Play preview','Hörprobe abspielen')});
+    au.addEventListener('ended',()=>{btn.classList.remove('playing');lab.textContent=T('Play preview','Hörprobe abspielen')})}
   const sv=document.getElementById('nr-save');
   if(n.presave){sv.href=url(n.presave);sv.target='_blank';sv.rel='noopener';sv.removeAttribute('aria-disabled');sv.classList.remove('ghost');sv.textContent='Pre-save ↗'}
 }).catch(()=>{});
@@ -405,12 +421,12 @@ load('next-release').then(n=>{
 /* shows: at least the next 3 (up to 5) */
 load('gigs').then(g=>{
   const t=today(),all=(g.gigs||[]).filter(x=>day(x.date)>=t).sort((a,b)=>a.date.localeCompare(b.date)),list=all.slice(0,5);
-  document.getElementById('sh-count').textContent=all.length?`${all.length} ${all.length===1?'show':'shows'} announced`:'';
-  document.getElementById('showlist').innerHTML=list.length?`<table class="gigs"><thead><tr><th>Date</th><th>Venue</th><th>City</th><th>CC</th><th></th></tr></thead><tbody>${list.map(x=>{const d=day(x.date);return`
+  document.getElementById('sh-count').textContent=all.length?`${all.length} ${all.length===1?'Show':'Shows'} ${T('announced','angekündigt')}`:'';
+  document.getElementById('showlist').innerHTML=list.length?`<table class="gigs"><thead><tr><th>${T('Date','Datum')}</th><th>Venue</th><th>${T('City','Stadt')}</th><th>${T('CC','Land')}</th><th></th></tr></thead><tbody>${list.map(x=>{const d=day(x.date);return`
     <tr><td class="d">${dd(d)}<small>${WD[d.getDay()]} · ${MON[d.getMonth()]} ${d.getFullYear()}${x.time?` · ${esc(x.time)}`:''}</small></td>
     <td class="v">${esc(EB(x.venue))}<span>${esc(EB(x.title))}</span></td>
     <td>${esc(x.city)}</td><td class="cc">${esc(x.country)}</td>
-    <td class="t"><a class="pill w" href="${esc(url(x.url))}" target="_blank" rel="noopener">Tickets ↗</a></td></tr>`}).join('')}</tbody></table>`:`<div class="empty">No shows announced right now. Join the Inner Circle to hear first.</div>`;
+    <td class="t"><a class="pill w" href="${esc(url(x.url))}" target="_blank" rel="noopener">Tickets ↗</a></td></tr>`}).join('')}</tbody></table>`:`<div class="empty">${T('No shows announced right now. Join the Inner Circle to hear first.','Gerade sind keine Shows angekündigt. Im Inner Circle erfährst du es als Erstes.')}</div>`;
   if(g.profile) document.getElementById('ra-all').href=url(g.profile);
   if(all[0]) document.getElementById('next-show').textContent=`${dd(day(all[0].date))} ${all[0].city}`;
 }).catch(()=>{});
@@ -420,8 +436,8 @@ const vid=v=>String(v||'').replace(/[^\w-]/g,'');
 const drawSets=list=>{
   const box=document.getElementById('sets');
   box.innerHTML=list.map((x,k)=>`<div class="set card" data-reveal style="--i:${k}">
-    <button type="button" data-k="${k}" aria-label="Play ${esc(EB(x.title))}"><img src="${esc(url(x.thumb||''))}" alt="" loading="lazy"><span class="btn play">▶ Play</span></button>
-    <div class="meta"><b>${esc(EB(x.title))}</b><a href="https://www.youtube.com/watch?v=${vid(x.id)}" target="_blank" rel="noopener" aria-label="Watch on YouTube" title="YouTube"><svg class="ico"><use href="#i-youtube"/></svg></a></div></div>`).join('');
+    <button type="button" data-k="${k}" aria-label="${T('Play','Abspielen:')} ${esc(EB(x.title))}"><img src="${esc(url(x.thumb||''))}" alt="" loading="lazy"><span class="btn play">▶ ${T('Play','Abspielen')}</span></button>
+    <div class="meta"><b>${esc(EB(x.title))}</b><a href="https://www.youtube.com/watch?v=${vid(x.id)}" target="_blank" rel="noopener" aria-label="${T('Watch on YouTube','Auf YouTube ansehen')}" title="YouTube"><svg class="ico"><use href="#i-youtube"/></svg></a></div></div>`).join('');
   box.querySelectorAll('button[data-k]').forEach(b=>b.addEventListener('click',()=>{const x=list[+b.dataset.k],st=Number(x.start)||0;
     b.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${vid(x.id)}?autoplay=1${st?`&start=${st}`:''}" title="${esc(EB(x.title))}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`}));
 };
@@ -439,17 +455,17 @@ load('releases').then(r=>{
   document.getElementById('trlist').innerHTML=rows.map(x=>`
     <li><div class="tr">
       <img src="${esc(url(x.cover))}" alt="" loading="lazy">
-      <div><b>${esc(x.name)}${x.isNew?'<em>NEW</em>':''}</b><span>${esc(EB(x.artists))}</span></div>
+      <div><b>${esc(x.name)}${x.isNew?`<em>${T('NEW','NEU')}</em>`:''}</b><span>${esc(EB(x.artists))}</span></div>
       <span class="len">${x.ms?mmss(x.ms):''}</span>
       <div class="go">
-        <a class="pill w" href="${esc(url(x.stream))}" target="_blank" rel="noopener" aria-label="Stream ${esc(x.name)} on any platform">Stream ↗</a>
-        <a class="pill" href="${esc(url(x.url))}" target="_blank" rel="noopener" aria-label="${esc(x.name)} on Spotify" title="Spotify">${SP}</a>
+        <a class="pill w" href="${esc(url(x.stream))}" target="_blank" rel="noopener" aria-label="${T(`Stream ${esc(x.name)} on any platform`,`${esc(x.name)} auf jeder Plattform streamen`)}">Stream ↗</a>
+        <a class="pill" href="${esc(url(x.url))}" target="_blank" rel="noopener" aria-label="${esc(x.name)} ${T('on','auf')} Spotify" title="Spotify">${SP}</a>
       </div></div></li>`).join('');
 }).catch(()=>{});
 
 document.getElementById('copy').addEventListener('click',async e=>{
-  try{await navigator.clipboard.writeText('jade@hyper-dreams.com');e.target.textContent='Copied'}catch{e.target.textContent='Select it'}
-  setTimeout(()=>e.target.textContent='Copy',1800);
+  try{await navigator.clipboard.writeText('jade@hyper-dreams.com');e.target.textContent=T('Copied','Kopiert')}catch{e.target.textContent=T('Select it','Bitte markieren')}
+  setTimeout(()=>e.target.textContent=T('Copy','Kopieren'),1800);
 });
 document.getElementById('yr').textContent=new Date().getFullYear();
 window.__rd=rd;
