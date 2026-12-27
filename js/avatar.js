@@ -161,12 +161,11 @@ export function mountAvatar(host, { reduced = false } = {}) {
       const d = new THREE.Vector3(rr * Math.cos(th), y, rr * Math.sin(th));
       if (!isHair(d, outer)) continue;
       const v = d.multiplyScalar(r + rnd() * 0.03), sz = size + rnd() * 0.04;
-      if (Math.hypot(Math.abs(v.x) - 0.66, (v.y + 0.07) * 0.85, v.z) < sz + 0.08) continue;   // ears free, hair around them
+      if (Math.hypot(Math.abs(v.x) - 0.66, (v.y + 0.07) * 0.85, v.z) < sz + 0.07) continue;   // ears free, hair around them
       curl(v, sz);
     }
   };
-  shell(380, 0.63, 0.115, false);
-  shell(150, 0.71, 0.13, true);
+  shell(460, 0.6, 0.1, false);
   // fringe falling to the brows
   for (let i = 0; i < 11; i++) {
     const x = -0.5 + i * 0.1 + (rnd() - 0.5) * 0.03;
