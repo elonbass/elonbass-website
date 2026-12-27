@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T07:06:13.432Z",
+  "updated": "2026-12-27T12:59:14.478Z",
   "source": "manual-seed",
   "artist": "https://open.spotify.com/artist/1aBNQ54UH1JJ2A0JgkaJHr",
   "releases": [
@@ -119,9 +119,9 @@
       "name": "SOUND GO LOW",
       "artists": "Antonym, Elon Bass",
       "ms": 282531,
-      "date": "2025-07-25",
+      "date": "",
       "url": "https://open.spotify.com/track/3SkeRwqMX4uyOWuno7raVY",
-      "cover": "img/covers/3SkeRwqMX4uyOWuno7raVY.jpg"
+      "cover": ""
     }
   ]
 }
