@@ -71,6 +71,13 @@ async function spotifyPopular() {
   return out;
 }
 
+async function releaseLength(albumId) {
+  const h = await fetch(`https://open.spotify.com/embed/album/${albumId}`, { headers: { 'User-Agent': UA } }).then(r => r.text());
+  const m = h.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+  const t = m && JSON.parse(m[1]).props.pageProps.state.data.entity.trackList?.[0];
+  return t?.duration || 0;
+}
+
 // Vorschaubild des Sets lokal ablegen (img/set-thumb.jpg), damit die Seite kein Bild von YouTube nachladen muss.
 async function saveThumb(id, file = 'img/set-thumb.jpg') {
   if (!id) return;
@@ -142,6 +149,8 @@ const tasks = [
     let ok = 0;
     try { cur.releases = await spotify(); cur.source = 'spotify'; ok++; } catch (e) { console.warn('Releases:', e.message); }
     try { cur.popular = await spotifyPopular(); cur.popular_source = 'spotify'; ok++; } catch (e) { console.warn('Beliebt:', e.message); }
+    // Länge der neuesten Single (erster Track des Releases) aus dem Spotify-Embed, ohne API-Schlüssel
+    try { if (cur.releases?.[0]?.id) cur.releases[0].ms = await releaseLength(cur.releases[0].id) || cur.releases[0].ms; } catch (e) { console.warn('Länge:', e.message); }
     if (!ok) throw new Error('Spotify komplett fehlgeschlagen');
     return { ...cur, updated: now, artist: `https://open.spotify.com/artist/${SPOTIFY_ARTIST}` };
   }],

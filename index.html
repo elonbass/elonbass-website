@@ -47,6 +47,8 @@ section{padding:clamp(56px,8vw,104px) 0 0}
 .scrub [data-s=row]{opacity:var(--p,1);transform:translate3d(calc(var(--q)*90px),0,0)}
 .scrub [data-s=pop]{opacity:var(--p,1);filter:blur(calc(var(--q)*8px));transform:translate3d(0,calc(var(--q)*30px),0) scale(calc(.8 + var(--p,1)*.2))}
 .scrub [data-s=zoom]{opacity:var(--p,1);transform:translate3d(0,calc(var(--q)*90px),0) scale(calc(.9 + var(--p,1)*.1))}
+.scrub [data-s=swipe]{opacity:var(--p,1);filter:blur(calc(var(--q)*12px));transform:translate3d(0,calc(var(--q)*160px),0)}
+.scrub [data-s=swipe] img{transform:scale(calc(1 + var(--q)*.2))}
 .scrub [data-s=zoom] img{transform:scale(calc(1 + var(--q)*.3));filter:blur(calc(var(--q)*12px))}
 .scrub [data-s=spin]{filter:blur(calc(var(--q)*16px));transform:rotate(calc(var(--q)*-10deg)) scale(calc(.75 + var(--p,1)*.25))}
 .scrub [data-s=clip]{clip-path:inset(calc(var(--q)*100%) -200px 0 -200px)}
@@ -207,6 +209,11 @@ section{padding:clamp(56px,8vw,104px) 0 0}
 .avatar small{position:absolute;left:12px;top:12px;font:700 11px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 .book p{color:var(--dim);font-size:17px;margin:0 0 24px;max-width:44ch}
 .book .who small{color:var(--dim);font-size:13px}
+.book .who .hd{display:block;width:clamp(120px,14vw,168px);margin:10px 0 8px;transition:opacity .2s}
+.book .who .hd:hover{opacity:.8}
+.book .who .hd img{display:block;width:100%;height:auto}
+.book .who .hd-site{display:inline-flex;align-items:center;gap:6px;margin-bottom:14px;font-weight:600;font-size:14px;color:var(--dim);text-decoration:none}
+.book .who .hd-site:hover{color:#fff}
 .book .who b{display:block;font:900 28px/1 Archivo,sans-serif;font-style:italic;font-stretch:85%;text-transform:uppercase;margin:4px 0 12px}
 .book .mail{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .book .mail a{font-weight:600;overflow-wrap:anywhere}
@@ -347,7 +354,8 @@ footer .legal{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim)}
             <p data-de="Bookings laufen über Hyper Dreams. Das Team meldet sich bei dir.">Bookings via Hyper Dreams. The team gets back to you.</p>
             <div class="who" data-s-kids="fly">
               <small>Booking</small>
-              <b>Hyper Dreams</b>
+              <a class="hd" href="https://www.hyper-dreams.com/" target="_blank" rel="noopener" aria-label="Hyper Dreams website"><img src="img/hyper-dreams.png" alt="Hyper Dreams" width="500" height="238"></a>
+              <a class="hd-site" href="https://www.hyper-dreams.com/" target="_blank" rel="noopener">hyper-dreams.com<svg class="gi" aria-hidden="true"><use href="#g-ne"/></svg></a>
               <div class="mail">
                 <a href="mailto:jade@hyper-dreams.com">jade@hyper-dreams.com</a>
                 <button class="btn ghost" type="button" id="copy" data-de="Kopieren">Copy</button>
@@ -415,10 +423,10 @@ if(!reduced){
   subs.add(now=>{const vh=innerHeight,tops=els.map(el=>el.getBoundingClientRect().top);
     queue=Math.max(queue,now);
     els.forEach((el,n)=>{const x=st.get(el),top=tops[n];
-      if(x.t0<0&&top<vh){x.t0=Math.min(queue,now+200);queue=x.t0+GAP}   // in view: next slot, never more than 0.2 s late
+      if(x.t0<0&&top<vh){x.t0=Math.min(queue,now+200);queue=x.t0+GAP;x.t0+=+(el.dataset.sWait||0)}   // in view: next slot, never more than 0.2 s late
       else if(x.t0>=0&&top>vh*1.05){x.t0=-1;x.done=false;el.style.setProperty('--p',0);return}
       if(x.t0<0||x.done)return;
-      const t=Math.min(1,Math.max(0,(now-x.t0)/DUR));el.style.setProperty('--p',ease(t).toFixed(4));if(t>=1)x.done=true});
+      const t=Math.min(1,Math.max(0,(now-x.t0)/(el.dataset.s==='swipe'?DUR*1.5:DUR)));el.style.setProperty('--p',ease(t).toFixed(4));if(t>=1)x.done=true});
     if(hero){const g=Math.min(1,scrollY/(vh*.8));ho+=(g-ho)*.1;hero.style.setProperty('--o',ho.toFixed(4))}});
 }
 
@@ -491,7 +499,7 @@ load('gigs').then(g=>{
 const vid=v=>String(v||'').replace(/[^\w-]/g,'');
 const drawSets=list=>{
   const box=document.getElementById('sets');
-  box.innerHTML=list.map((x,k)=>`<div class="set card" data-s="zoom" data-s-lag="${k*.12}">
+  box.innerHTML=list.map((x,k)=>`<div class="set card" data-s="swipe" data-s-wait="${k*280}">
     <button type="button" data-k="${k}" aria-label="${T('Play','Abspielen:')} ${esc(EB(x.title))}"><img src="${esc(url(x.thumb||''))}" alt="" loading="lazy"><span class="btn play"><svg class="gi f" aria-hidden="true"><use href="#g-play"/></svg>${T('Play','Abspielen')}</span></button>
     <div class="meta" data-s-kids="fly"><b>${esc(EB(x.title))}</b><a href="https://www.youtube.com/watch?v=${vid(x.id)}" target="_blank" rel="noopener" aria-label="${T('Watch on YouTube','Auf YouTube ansehen')}" title="YouTube"><svg class="ico"><use href="#i-youtube"/></svg></a></div></div>`).join('');
   box.querySelectorAll('button[data-k]').forEach(b=>b.addEventListener('click',()=>{const x=list[+b.dataset.k],st=Number(x.start)||0;
@@ -505,7 +513,7 @@ load('youtube').then(y=>{const l=(y.sets&&y.sets.length?y.sets:y.latestSet?[y.la
 load('releases').then(r=>{
   const mmss=ms=>`${Math.floor(ms/60000)}:${String(Math.round(ms/1000)%60).padStart(2,'0')}`;
   const L=r.releases?.[0],rows=[];
-  if(L) rows.push({name:L.name,artists:L.artists,cover:L.cover,url:L.url,stream:`https://album.link/s/${String(L.id).replace(/[^\w]/g,'')}`,isNew:true});
+  if(L) rows.push({name:L.name,artists:L.artists,cover:L.cover,url:L.url,ms:L.ms,stream:`https://album.link/s/${String(L.id).replace(/[^\w]/g,'')}`,isNew:true});
   (r.popular||[]).filter(x=>!L||x.name.toLowerCase()!==String(L.name).toLowerCase()).slice(0,L?4:5)
     .forEach(x=>rows.push({...x,stream:`https://song.link/s/${String(x.id).replace(/[^\w]/g,'')}`}));
   document.getElementById('trlist').innerHTML=rows.map(x=>`
