@@ -402,21 +402,23 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 /* scroll-driven entrances: each [data-s] gets --p from its place in the viewport, so things
    assemble as you scroll down and take themselves apart again on the way up */
 if(!reduced){
+  /* section entrances: as soon as a section comes into view it plays as one piece, every part
+     in order, on its own clock; it resets once the section is back below the fold, so it replays */
   document.documentElement.classList.add('scrub');
-  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;   // in-out, so things glide in and settle softly
-  let els=[];const cur=new WeakMap();
-  const scan=()=>{document.querySelectorAll('[data-s-kids]').forEach(b=>{let k=0;for(const c of b.children){if(c.dataset.s&&!c.dataset.sAuto){k++;continue}c.dataset.s=b.dataset.sKids;c.dataset.sAuto=1;c.dataset.sLag=(+(b.dataset.sBase||0)+k*.07).toFixed(2);k++}});els=[...document.querySelectorAll('[data-s]')]};
+  const ease=t=>1-Math.pow(1-t,4),DUR=1100,GAP=55;
+  const groups=[...document.querySelectorAll('main section')].map(sec=>({sec,on:false,t0:0,els:[]}));
+  const scan=()=>{document.querySelectorAll('[data-s-kids]').forEach(b=>{for(const c of b.children)if(!c.dataset.s){c.dataset.s=b.dataset.sKids;c.dataset.sAuto=1}});
+    groups.forEach(g=>{const now=[...g.sec.querySelectorAll('[data-s]')];
+      now.forEach(el=>{if(!g.els.some(x=>x.el===el)){const n=g.els.length;g.els.push({el,at:g.on?(performance.now()-g.t0)+n%6*GAP*.6:n*GAP});if(!g.on)el.style.setProperty('--p',0)}})})};
   scan();new MutationObserver(m=>{if(m.some(r=>r.addedNodes.length))scan()}).observe(document.body,{childList:true,subtree:true});
   const hero=document.querySelector('[data-s-out]');let ho=0;
-  subs.add(()=>{const vh=innerHeight;
-    const tops=els.map(el=>el.getBoundingClientRect().top);             // read everything first, then write
-    els.forEach((el,n)=>{const r={top:tops[n]};
-      const lag=+(el.dataset.sLag||0),row=el.dataset.s==='row';
-      const start=vh*(1-lag*.9),span=vh*(row?.32:.5);                 // a lagged child waits until it is a bit higher
-      const goal=ease(Math.min(1,Math.max(0,(start-r.top)/span)));
-      let v=cur.get(el);if(v===undefined)v=r.top>vh?0:goal;
-      v+=(goal-v)*.085;if(Math.abs(goal-v)<.001)v=goal;                  // smoothed: lags the scroll a little, never jumps
-      if(v!==cur.get(el)){cur.set(el,v);el.style.setProperty('--p',v.toFixed(4))}});
+  subs.add(now=>{const vh=innerHeight;
+    for(const g of groups){const top=g.sec.getBoundingClientRect().top;
+      if(!g.on&&top<vh*.88){g.on=true;g.t0=now;g.els.forEach((x,n)=>x.at=n*GAP)}
+      else if(g.on&&top>vh*1.02){g.on=false;g.els.forEach(x=>{x.done=false;x.el.style.setProperty('--p',0)})}
+      if(!g.on)continue;
+      for(const x of g.els){if(x.done)continue;const d=x.el.dataset.s==='title'||x.el.dataset.s==='card'?DUR*1.15:DUR;
+        const t=Math.min(1,Math.max(0,(now-g.t0-x.at)/d));x.el.style.setProperty('--p',ease(t).toFixed(4));if(t>=1)x.done=true}}
     if(hero){const g=Math.min(1,scrollY/(vh*.8));ho+=(g-ho)*.1;hero.style.setProperty('--o',ho.toFixed(4))}});
 }
 
