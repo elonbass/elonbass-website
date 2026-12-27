@@ -18,8 +18,8 @@ export function mountAvatar(host, { reduced = false } = {}) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
-  camera.position.set(0, 2.2, 11);
-  camera.lookAt(0, 1.55, 0);
+  camera.position.set(0, 2.0, 10.2);
+  camera.lookAt(0, 1.72, 0);
 
   // toon ramp: 3 hard steps
   const ramp = new THREE.DataTexture(new Uint8Array([80, 80, 80, 255, 170, 170, 170, 255, 255, 255, 255, 255]), 3, 1);
@@ -132,11 +132,11 @@ export function mountAvatar(host, { reduced = false } = {}) {
     pivot.rotation.z = s * 0.14; arms.push([pivot, s]);
   }
 
-  // head: low-poly, with a full mop of curls (no gaps at the temples)
+  // head: low-poly, with a full mop of curls
   const head = new THREE.Group(); head.position.y = 2.95; body.add(head);
   part(new THREE.IcosahedronGeometry(0.64, 1), M.skin, head);
   for (const s of [-1, 1]) {
-    part(box(0.08, 0.18, 0.13), M.skin, head, 0.03).position.set(s * 0.62, -0.06, 0);
+    part(box(0.1, 0.22, 0.15), M.skin, head, 0.03).position.set(s * 0.63, -0.07, 0);
     const eye = new THREE.Mesh(box(0.1, 0.16, 0.04), M.eye); eye.position.set(s * 0.21, -0.04, 0.58); head.add(eye);
     const hi = new THREE.Mesh(box(0.035, 0.035, 0.02), M.shine); hi.position.set(s * 0.21 + 0.025, 0.01, 0.605); head.add(hi);
     const brow = new THREE.Mesh(box(0.17, 0.04, 0.03), M.hair); brow.position.set(s * 0.21, 0.12, 0.6); brow.rotation.z = -s * 0.12; head.add(brow);
@@ -147,22 +147,27 @@ export function mountAvatar(host, { reduced = false } = {}) {
   let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   const curlGeo = new THREE.IcosahedronGeometry(1, 0);
   const curl = (v, r) => { const c = part(curlGeo, M.hair, head, 0.07); c.scale.setScalar(r); c.position.copy(v); c.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); };
-  for (let i = 0; i < 175; i++) {
-    const y = 1 - rnd() * 1.5;
-    const th = rnd() * Math.PI * 2, rr = Math.sqrt(Math.max(0, 1 - y * y));
-    const d = new THREE.Vector3(rr * Math.cos(th), y, rr * Math.sin(th));
-    if (d.z > 0.35 && d.y < 0.5) continue;                                   // face stays clear
-    if (d.y < -0.25 && d.z > -0.3) continue;                                // low curls only at the back of the head
-    if (d.y < 0 && Math.abs(d.x) > 0.8 && Math.abs(d.z) < 0.25) continue;    // ears stay visible
-    curl(d.multiplyScalar(0.63 + rnd() * 0.05), 0.13 + rnd() * 0.06);
-  }
-  // closed ring of curls at the back and sides of the head (no skin showing from behind)
-  for (const y of [0.05, -0.2, -0.4]) for (let k = 0; k <= 10; k++) {
-    const th = Math.PI * (1.05 + k * 0.09), rr = Math.sqrt(1 - y * y);
-    curl(new THREE.Vector3(rr * Math.cos(th) * 0.64, y * 0.64, rr * Math.sin(th) * 0.64), 0.14 + rnd() * 0.04);
-  }
-  // temples + a full fringe down to the brows
-  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) curl(new THREE.Vector3(s * (0.5 - i * 0.03), 0.28 - i * 0.12, 0.36 - i * 0.04), 0.13 + rnd() * 0.03);
+  // Liam-style mop: an even shell of curls (no bald spots), a looser outer layer for volume,
+  // ears left free with hair growing in front of, above and behind them
+  const isHair = (d, outer) => {
+    if (d.z > 0.3 && Math.abs(d.x) < (outer ? 0.78 : 0.7) && d.y < (outer ? 0.5 : 0.42)) return false; // face, sideburns stay
+    if (d.y < -0.32 && d.z > -0.15) return false;                                    // jaw and neck front
+    if (d.y < (outer ? -0.6 : -0.82)) return false;                                   // nape
+    return true;
+  };
+  const shell = (n, r, size, outer) => {
+    for (let i = 0; i < n; i++) {
+      const y = 1 - (i + 0.5) * 2 / n, rr = Math.sqrt(1 - y * y), th = i * 2.39996;
+      const d = new THREE.Vector3(rr * Math.cos(th), y, rr * Math.sin(th));
+      if (!isHair(d, outer)) continue;
+      const v = d.multiplyScalar(r + rnd() * 0.03), sz = size + rnd() * 0.04;
+      if (Math.hypot(Math.abs(v.x) - 0.66, (v.y + 0.07) * 0.85, v.z) < sz + 0.08) continue;   // ears free, hair around them
+      curl(v, sz);
+    }
+  };
+  shell(380, 0.63, 0.115, false);
+  shell(150, 0.71, 0.13, true);
+  // fringe falling to the brows
   for (let i = 0; i < 11; i++) {
     const x = -0.5 + i * 0.1 + (rnd() - 0.5) * 0.03;
     curl(new THREE.Vector3(x, 0.3 + rnd() * 0.06 - Math.abs(x) * 0.12, 0.5 - Math.abs(x) * 0.3), 0.12 + rnd() * 0.04);
@@ -175,7 +180,7 @@ export function mountAvatar(host, { reduced = false } = {}) {
   const size = () => {
     const w = host.clientWidth || 300, h = host.clientHeight || 400;
     renderer.setSize(w, h, false); camera.aspect = w / h;
-    camera.position.z = w / h < 0.85 ? 13.5 : 11;   // portrait boxes: step back so the speakers fit
+    camera.position.z = w / h < 0.85 ? 12.5 : 10.2;   // portrait boxes: step back so the speakers fit
     camera.updateProjectionMatrix();
   };
   size(); new ResizeObserver(size).observe(host);
