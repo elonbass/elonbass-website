@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>document.documentElement.classList.add('js');
-{const q=new URLSearchParams(location.search).get('lang');window.LANG=q==='de'||q==='en'?q:(/^de\b/i.test(navigator.language||'')?'de':'en');document.documentElement.lang=window.LANG}</script>
+{const q=new URLSearchParams(location.search).get('lang');let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}const dach=/^Europe\/(Berlin|Busingen|Vienna|Zurich|Vaduz)$/.test(tz);window.LANG=q==='de'||q==='en'?q:(tz?(dach?'de':'en'):(/^de\b/i.test(navigator.language||'')?'de':'en'));document.documentElement.lang=window.LANG}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ELON BASS</title>
@@ -500,7 +500,7 @@ load('next-release').then(n=>{
   const rd=new Date(n.date),rp=document.getElementById('rp');
   if(n.presave&&rp&&Date.now()<rd.getTime()+7*864e5){
     const out=Date.now()>=rd.getTime(),$=id=>document.getElementById(id);
-    $('rp-tag').textContent=out?T('Out now','Jetzt draußen'):T('New single · ','Neue Single · ')+rd.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',timeZone:'Europe/Berlin'});
+    $('rp-tag').textContent=out?T('Out now','Jetzt draußen'):T('New single · '+rd.toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'Europe/Berlin'}),'Neue Single · '+rd.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',timeZone:'Europe/Berlin'}));
     $('rp-h').textContent=n.title||'';$('rp-later').textContent=T('Maybe later','Vielleicht später');$('rp-x').setAttribute('aria-label',T('Close','Schließen'));$('rp-by').textContent=n.artists||'ELON BASS';
     if(n.cover)$('rp-cover').src=url(n.cover);
     const sa=$('rp-save');sa.href=url(n.presave);if(out)sa.firstChild.textContent=T('Listen now','Jetzt anhören');
