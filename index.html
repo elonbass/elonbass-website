@@ -117,6 +117,23 @@ section{padding:clamp(56px,8vw,104px) 0 0}
 }
 
 /* next release: countdown */
+.rp{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(16,6,8,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .45s var(--ease)}
+.rp[hidden]{display:none}
+.rp.on{opacity:1}
+.rp .box{position:relative;width:min(400px,100%);padding:18px;background:var(--dark);box-shadow:inset 0 0 0 1px var(--line),0 30px 80px rgba(0,0,0,.5);transform:translate3d(0,40px,0) scale(.96);filter:blur(8px);transition:transform .6s var(--ease),filter .6s var(--ease)}
+.rp.on .box{transform:none;filter:none}
+.rp .box:focus{outline:none}
+.rp .x{position:absolute;right:10px;top:10px;width:32px;height:32px;display:grid;place-items:center;background:none;border:0;color:var(--dim);cursor:pointer;font-size:20px;line-height:1}
+.rp .x:hover{color:#fff}
+.rp .top{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding-right:28px}
+.rp .top img{display:block;width:96px;height:96px;object-fit:cover}
+.rp .tag{display:inline-block;padding:3px 7px;background:var(--red);font:700 11px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.rp h3{margin:8px 0 2px;font:900 30px/1 Archivo,sans-serif;font-style:italic;font-stretch:85%;text-transform:uppercase}
+.rp .by{margin:0;color:var(--dim);font-size:13px;font-weight:600}
+.rp .acts{display:grid;gap:8px;margin-top:16px}
+.rp .acts .btn{width:100%;justify-content:center}
+.rp .later{display:block;margin:12px auto 0;background:none;border:0;color:var(--dim);font:600 12px Inter,sans-serif;cursor:pointer}
+.rp .later:hover{color:#fff}
 .drop{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(16px,2.4vw,28px);background:var(--card-2)}
 .drop .cov{position:relative}
 .drop .cov img{width:100%;aspect-ratio:1;object-fit:cover}
@@ -479,6 +496,25 @@ load('next-release').then(n=>{
     au.addEventListener('ended',()=>{btn.classList.remove('playing');lab.textContent=T('Play preview','Hörprobe abspielen')})}
   const sv=document.getElementById('nr-save');
   if(n.presave){sv.href=url(n.presave);sv.target='_blank';sv.rel='noopener';sv.removeAttribute('aria-disabled');sv.removeAttribute('data-de');sv.classList.remove('ghost');sv.innerHTML='Pre-save<svg class="gi" aria-hidden="true"><use href="#g-ne"/></svg>'}
+  /* release pop-up a few seconds after load: pre-save + teaser, until a week after release */
+  const rd=new Date(n.date),rp=document.getElementById('rp');
+  if(n.presave&&rp&&Date.now()<rd.getTime()+7*864e5){
+    const out=Date.now()>=rd.getTime(),$=id=>document.getElementById(id);
+    $('rp-tag').textContent=out?T('Out now','Jetzt draußen'):T('New single · ','Neue Single · ')+rd.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',timeZone:'Europe/Berlin'});
+    $('rp-h').textContent=n.title||'';$('rp-later').textContent=T('Maybe later','Vielleicht später');$('rp-x').setAttribute('aria-label',T('Close','Schließen'));$('rp-by').textContent=n.artists||'ELON BASS';
+    if(n.cover)$('rp-cover').src=url(n.cover);
+    const sa=$('rp-save');sa.href=url(n.presave);if(out)sa.firstChild.textContent=T('Listen now','Jetzt anhören');
+    const pb=$('rp-play'),pt=$('rp-play-t'),idle=()=>pt.textContent=T('Mini teaser 0:15','Reinhören · 0:15');idle();
+    if(n.preview){pb.addEventListener('click',()=>{au.paused?btn.click():au.pause()});
+      au.addEventListener('play',()=>pt.textContent='Pause');au.addEventListener('pause',idle);au.addEventListener('ended',idle)}else pb.hidden=true;
+    let last=null;
+    const close=()=>{rp.classList.remove('on');au.pause();setTimeout(()=>rp.hidden=true,450);document.removeEventListener('keydown',key);last&&last.focus&&last.focus()},
+      key=e=>{if(e.key==='Escape')close()};
+    $('rp-x').addEventListener('click',close);$('rp-later').addEventListener('click',close);
+    rp.addEventListener('click',e=>{if(e.target===rp)close()});
+    sa.addEventListener('click',()=>setTimeout(close,300));
+    setTimeout(()=>{last=document.activeElement;rp.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>rp.classList.add('on')));document.addEventListener('keydown',key);rp.querySelector('.box').focus({preventScroll:true})},4000);
+  }
 }).catch(()=>{});
 
 /* shows: at least the next 3 (up to 5) */
@@ -541,5 +577,19 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const go=()=>import('./js/avatar.js').then(m=>{window.__avatar=m.mountAvatar(host,{reduced})}).catch(()=>{});
 if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();go()}},{rootMargin:'800px 0px'});o.observe(host)}else go();
 </script>
+<div class="rp" id="rp" hidden role="dialog" aria-modal="true" aria-labelledby="rp-h">
+  <div class="box" tabindex="-1">
+    <button class="x" type="button" id="rp-x" aria-label="Close">&times;</button>
+    <div class="top">
+      <img id="rp-cover" src="img/cover-wedontstop.webp" alt="" width="96" height="96">
+      <div><span class="tag" id="rp-tag"></span><h3 id="rp-h"></h3><p class="by" id="rp-by"></p></div>
+    </div>
+    <div class="acts">
+      <button class="btn ghost" type="button" id="rp-play"><svg class="gi f" aria-hidden="true"><use href="#g-play"/></svg><span id="rp-play-t"></span></button>
+      <a class="btn" id="rp-save" target="_blank" rel="noopener">Pre-save<svg class="gi" aria-hidden="true"><use href="#g-ne"/></svg></a>
+    </div>
+    <button class="later" type="button" id="rp-later" data-de="Vielleicht später">Maybe later</button>
+  </div>
+</div>
 </body>
 </html>
