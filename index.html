@@ -478,7 +478,7 @@ load('next-release').then(n=>{
     au.addEventListener('pause',()=>{btn.classList.remove('playing');lab.textContent=T('Play preview','Hörprobe abspielen')});
     au.addEventListener('ended',()=>{btn.classList.remove('playing');lab.textContent=T('Play preview','Hörprobe abspielen')})}
   const sv=document.getElementById('nr-save');
-  if(n.presave){sv.href=url(n.presave);sv.target='_blank';sv.rel='noopener';sv.removeAttribute('aria-disabled');sv.classList.remove('ghost');sv.innerHTML='Pre-save<svg class="gi" aria-hidden="true"><use href="#g-ne"/></svg>'}
+  if(n.presave){sv.href=url(n.presave);sv.target='_blank';sv.rel='noopener';sv.removeAttribute('aria-disabled');sv.removeAttribute('data-de');sv.classList.remove('ghost');sv.innerHTML='Pre-save<svg class="gi" aria-hidden="true"><use href="#g-ne"/></svg>'}
 }).catch(()=>{});
 
 /* shows: at least the next 3 (up to 5) */
