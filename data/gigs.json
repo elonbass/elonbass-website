@@ -1,17 +1,8 @@
 {
-  "updated": "2026-12-31T18:56:17.160Z",
+  "updated": "2027-01-01T01:19:26.528Z",
   "source": "resident-advisor",
   "profile": "https://ra.co/dj/elonbass/tour-dates",
   "gigs": [
-    {
-      "date": "2026-12-31",
-      "time": "23:00",
-      "title": "Silvester im Graf Karl",
-      "venue": "Graf Karl",
-      "city": "Kassel",
-      "country": "DE",
-      "url": "https://ra.co/events/2559301"
-    },
     {
       "date": "2027-01-23",
       "time": "23:00",
